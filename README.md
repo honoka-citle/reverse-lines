@@ -6,11 +6,11 @@
 [![Node.js 22](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-> Byte-exact line reversal in Node.js 22 TypeScript (`main.ts`), preserving raw bytes and trailing newline presence.
+> Byte-exact line reversal in Node.js 22 TypeScript (`main.ts`) for the make.fun competition.
 
 ## Overview
 
-Reads the single file in `/input`, reverses the order of lines byte-for-byte without UTF-8 decoding, preserves whether the input ends with a trailing newline, and writes the result to `/output`.
+Reads `/input/<id>.in` (the single file in the input directory), reverses the order of lines separated strictly by `LF` (`0x0A`) while keeping every byte of each line (including `CR`, `BOM`, `NUL`, whitespace, and multi-byte UTF-8) unchanged, and writes `/output/<id>.out`. Empty input produces empty output; every non-empty input produces output ending with a single `LF`.
 
 - Zero external dependencies
 - Node 22 erasable TypeScript syntax (runs directly via `node main.ts` / `node --experimental-strip-types main.ts`)
@@ -23,13 +23,13 @@ node main.ts
 ```
 
 By default:
-- Reads the single file inside `/input`
-- Writes to `/output/<input-filename>` if `/output` is an existing directory, or directly to `/output` otherwise
+- Reads `/input/<id>.in` (the only file in `/input`)
+- Writes `/output/<id>.out`
 
-For local testing without touching `/input` or `/output`, set `INPUT_DIR` and `OUTPUT_PATH`:
+Respects `MAKEFUN_INPUT_DIR` and `MAKEFUN_OUTPUT_DIR` when set (falling back to `/input` and `/output`), matching make.fun's `grade-local --driver process`.
 
 ```bash
-INPUT_DIR=./sample-in OUTPUT_PATH=./sample-out node main.ts
+MAKEFUN_INPUT_DIR=./sample-in MAKEFUN_OUTPUT_DIR=./sample-out node main.ts
 ```
 
 ## Files
